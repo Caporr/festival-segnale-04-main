@@ -1,69 +1,47 @@
-# Scheda dati del Programma Segnale
+# Segnale — Scheda dati e schema
 
-## Entità
+1. **Entità:** Sede ed Evento.
+2. **Campi e significato:** sono descritti nelle tabelle seguenti. Nel foglio CSV tutti i valori sono memorizzati come testo.
+3. **Chiavi primarie:** `id` identifica in modo univoco e stabile un record nella propria entità. Sede 1 ed Evento 1 sono record diversi: gli identificativi sono univoci all’interno della rispettiva entità.
+4. **Relazione:** una sede può ospitare zero o più eventi; ogni evento del Programma dovrebbe riferirsi a una sede. `Evento.sede_id` corrisponde a `Sede.id`.
+5. **Quantità:** la versione finale ha sei eventi e tre sedi. La base iniziale fornisce due eventi (id 1 e 4) e una sede (id 1).
+6. **Aggiornamento:** la redazione modifica le schede `eventi` e `sedi` del foglio Google pubblicato. I file JSON nella repository restano copie di riferimento; il Programma non li legge.
+7. **Pagina:** il Programma mostra gli eventi in schede, insieme al nome della sede.
 
-### Evento
+| Campo Sede | Tipo nel CSV | Esempio |
+| --- | --- | --- |
+| id | testo (identificativo) | 1 |
+| nome | testo | Officina Nord — Sede centrale |
+| indirizzo | testo | Corso Duca degli Abruzzi 24, Torino |
 
-Ogni evento descrive un appuntamento del festival.
-
-| Campo | Tipo | Esempio |
-|---|---|---|
-| `id` | numero intero | `1` |
-| `titolo` | testo | `"Lettere in movimento"` |
-| `data` | data in formato `AAAA-MM-GG` | `"2026-06-12"` |
-| `orario` | testo in formato `HH:MM` | `"10:00"` |
-| `categoria` | testo | `"Incontro"` |
-| `descrizione` | testo | `"Come cambia un messaggio quando cambiano le lettere?"` |
-| `immagine` | percorso di un file, testo | `"assets/lettere-in-movimento.svg"` |
-| `immagine_alt` | testo alternativo | `"Lettere geometriche disposte su una griglia"` |
-| `sede_id` | numero intero | `1` |
-
-### Sede
-
-Ogni sede descrive un luogo associato agli eventi.
-
-| Campo | Tipo | Esempio |
-|---|---|---|
-| `id` | numero intero | `1` |
-| `nome` | testo | `"Officina Nord — Sede centrale"` |
-| `indirizzo` | testo | `"Corso Duca degli Abruzzi 24, Torino"` |
-
-## Chiavi e relazione
-
-`Evento.id` è la chiave primaria degli eventi; `Sede.id` è la chiave primaria delle sedi. Entrambe sono numeriche, univoche nella rispettiva entità e stabili.
-
-Una sede può ospitare più eventi; ogni evento si svolge in una sede. Il campo `Evento.sede_id` fa riferimento a `Sede.id`.
-
-## Quantità
-
-Il programma contiene sei eventi e tre sedi.
-
-## Aggiornamento dei dati
-
-Chi gestisce il sito aggiorna i dati modificando `dati/eventi.json` e `dati/sedi.json` nella repository. Dopo il controllo delle modifiche, pubblica la versione aggiornata del sito.
-
-## Che cosa mostra la pagina
-
-La pagina Programma legge i due file JSON e mostra per ogni evento immagine, data, orario, categoria, titolo, descrizione e nome della sede. Se la sede collegata non è presente, mostra «Sede da definire».
-
-## Schema Evento–Sede
+| Campo Evento | Tipo nel CSV | Esempio |
+| --- | --- | --- |
+| id | testo (identificativo) | 1 |
+| titolo | testo | Lettere in movimento |
+| data | testo, formato YYYY-MM-DD | 2026-06-12 |
+| orario | testo, formato HH:MM | 10:00 |
+| categoria | testo | Incontro |
+| descrizione | testo | Come cambia un messaggio quando cambiano le lettere? |
+| immagine | testo con percorso | assets/lettere-in-movimento.svg |
+| immagine_alt | testo | Lettere geometriche disposte su una griglia |
+| sede_id | testo, riferimento a `Sede.id` | 1 |
 
 ```mermaid
 erDiagram
-    SEDE ||--o{ EVENTO : ospita
-    SEDE {
-        int id PK
-        string nome
-        string indirizzo
-    }
-    EVENTO {
-        int id PK
-        string titolo
-        string data
-        string orario
-        string categoria
-        string descrizione
-        string immagine
-        string immagine\_alt
-        int sede\_id FK
-    }
+  SEDE ||--o{ EVENTO : ospita
+  SEDE {
+    string id PK
+    string nome
+    string indirizzo
+  }
+  EVENTO {
+    string id PK
+    string titolo
+    string data
+    string orario
+    string categoria
+    string descrizione
+    string immagine
+    string immagine\_alt
+    string sede\_id FK
+  }

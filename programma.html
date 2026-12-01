@@ -8,7 +8,6 @@
     href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
   <header class="site-header">
@@ -31,15 +30,14 @@
     </section>
 
     <section class="content-section">
-  <h2 id="titolo-eventi">Gli appuntamenti</h2>
-  <div class="event-grid" id="event-grid" aria-live="polite">
-    <p id="messaggio-eventi">Caricamento degli appuntamenti…</p>
-  </div>
-</section>
+      <h2 id="titolo-eventi">Gli appuntamenti</h2>
+      <p id="messaggio">Caricamento del programma…</p>
+      <div class="event-grid" id="elenco-eventi"></div>
+    </section>
   </main>
 
   <footer class="site-footer"><div class="container"><p>Segnale · Progetto didattico · Festival immaginario</p></div></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.7.1/papaparse.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.7.1/papaparse.min.js"></script>
 <script src="programma.js"></script>
 </body>
 </html>
